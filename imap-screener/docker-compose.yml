@@ -5,10 +5,12 @@ services:
     restart: unless-stopped
     environment:
       - TZ=Europe/Berlin
-      - IMAP_PW=SOMEPASSWORD
+      - IMAP_PW=${IMAP_PW}
+      - IMAP_SRV=${IMAP_SRV}
+      - IMAP_PORT=${IMAP_PORT}
+      - IMAP_UN=${IMAP_UN}
      # - INTERVAL=5              # optional: 60, 300, 1800 ...
     volumes:
       - ./imapfilter:/config
       - ./state:/state
     entrypoint: ["/bin/sh", "/config/run.sh"]
-    

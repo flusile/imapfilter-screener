@@ -26,11 +26,10 @@ options.subscribe = true
 
 -- Account (iCloud IMAP)
 account = IMAP {
-  server   = 'imap.mail.me.com',
-  port     = 993,
+  server   = os.getenv('IMAP_SRV'),
+  port     = os.getenv('IMAP_PORT'),
   ssl      = 'tls1',
-  username = 'some.email@icloud.com',       -- z.B. alex.damhuis@icloud.com
-  --password = [[DEIN_APPSPEZIFISCHES_PASSWORT]],  -- Alternative
+  username = os.getenv('IMAP_UN'),       -- z.B. alex.damhuis@icloud.com
   password = os.getenv('IMAP_PW'),        -- Empfohlen über docker-compose
 }
 

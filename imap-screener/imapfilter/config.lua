@@ -26,11 +26,11 @@ options.subscribe = true
 
 -- Account (iCloud IMAP)
 account = IMAP {
-  server   = os.getenv('IMAP_SRV'),
-  port     = os.getenv('IMAP_PORT'),
-  ssl      = 'tls1',
-  username = os.getenv('IMAP_UN'),       -- z.B. alex.damhuis@icloud.com
-  password = os.getenv('IMAP_PW'),        -- Empfohlen über docker-compose
+  server   = os.getenv('IMAP_SERVER'),
+  port     = tonumber(os.getenv('IMAP_PORT')),
+  ssl      = os.getenv('IMAP_SSL'),
+  username = os.getenv('IMAP_USERNAME'),
+  password = os.getenv('IMAP_PASSWORD'),
 }
 
 -- Pfade (State/Listen)
@@ -162,7 +162,7 @@ local NEWSLETTERS = ensure_box('Newsletters')
 
 -- Standard system folders on iCloud
 local JUNK          = ensure_box('Junk')
-local DELETED       = ensure_box('Deleted Messages')
+local DELETED       = ensure_box('Trash')
 local ARCHIVE       = ensure_box('Archive')
 
 --------------------------------------------------------------------

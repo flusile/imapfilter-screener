@@ -3,13 +3,10 @@ services:
     build: .
     container_name: imapfilter
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
       - TZ=Europe/Berlin
-      - IMAP_PW=${IMAP_PW}
-      - IMAP_SRV=${IMAP_SRV}
-      - IMAP_PORT=${IMAP_PORT}
-      - IMAP_UN=${IMAP_UN}
-     # - INTERVAL=5              # optional: 60, 300, 1800 ...
     volumes:
       - ./imapfilter:/config
       - ./state:/state

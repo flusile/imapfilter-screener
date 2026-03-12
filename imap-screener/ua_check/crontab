@@ -1,0 +1,2 @@
+0 4 * * * /home/ulf/bin/ua_check.sh
+

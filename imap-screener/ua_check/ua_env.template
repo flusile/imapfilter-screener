@@ -1,0 +1,8 @@
+export NTFY_TOPIC=
+export IMAP_SERVER=
+export IMAP_PORT=993
+export IMAP_SSL=auto
+export IMAP_USERNAME=
+export IMAP_PASSWORD=
+export TZ="Europe/Berlin"
+echo "copy to .ua_env and replace values there"

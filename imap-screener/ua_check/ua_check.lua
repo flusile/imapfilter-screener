@@ -53,7 +53,6 @@ rset = INBOX:contain_subject("unattended-upgrades result for ") + INBOX:contain_
 
 f = io.open("./result",'w')
 
-check_host("tstrato", "tstrato")
 check_host("ubuntu", "ubuntu")
 check_host("vdr", "vdr")
 check_host("ip87-106-178-247.pbiaas.com", "praxis_web")
@@ -69,6 +68,5 @@ f:close()
 -- unattended-upgrades result for vdr: SUCCESS
 -- unattended-upgrades result for ip87-106-178-247.pbiaas.com: SUCCESS
 -- unattended-upgrades result for ubuntu: SUCCESS
--- unattended-upgrades result for tstrato: SUCCESS
 -- Ergebnis der automatischen Systemaktualisierung für STH-MM-IE: SUCCESS
 -- ab 04:00

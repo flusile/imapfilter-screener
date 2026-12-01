@@ -20,7 +20,6 @@ cat >>$TF <<+++
 +++
 }
 
-# MISSING tstrato
 # SUCCESS ubuntu
 # SUCCESS vdr
 # SUCCESS praxis_web

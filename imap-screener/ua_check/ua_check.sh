@@ -12,28 +12,28 @@ rm -f *
 
 good()
 {
-cat >$TF <<+++
-{
-    "topic": "$NTFY_TOPIC",
-    "title": "unattanded upgrades success",
-    "message": ".",
-    "tags": ["full_moon", "heavy_check_mark","+1"],
-    "priority": 4
-}
+    NTFY_TITLE="unattanded upgrades"
+    NTFY_PRIORITY=1
+    NTFY_TAGS="full_moon,heavy_check_mark,+1"
+cat >>$TF <<+++
+.
 +++
 }
 
+# MISSING tstrato
+# SUCCESS ubuntu
+# SUCCESS vdr
+# SUCCESS praxis_web
+# SUCCESS praxis_client
 bad()
 {
-cat >$TF <<+++
-{
-    "topic": "$NTFY_TOPIC",
-    "title": "unattanded upgrades failed",
-    "message": "$(< result)",
-    "tags": ["full_moon", "rotating_light","-1"],
-    "priority": 1
-}
-+++
+    NTFY_TITLE="unattanded upgrades"
+    NTFY_PRIORITY=3
+    NTFY_TAGS="full_moon,rotating_light,-1"
+    cat result | while read line
+    do
+        echo "* $line"
+    done >$TF
 }
 
 . $BASE/.ua_env
@@ -49,5 +49,11 @@ else
     bad
 fi
 
-curl --silent -d @$TF $NTFY_HOST >curlres.json
+curl --silent \
+    -H "Markdown: yes" \
+    -H "Title: $NTFY_TITLE" \
+    -H "Priority: $NTFY_PRIORITY" \
+    -H "Tags: $NTFY_TAGS" \
+    -H "Content-Type: text/markdown" \
+    --data-binary @$TF $NTFY_HOST/$NTFY_TOPIC >curlres.json
 

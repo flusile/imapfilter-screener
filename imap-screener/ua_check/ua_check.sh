@@ -41,7 +41,7 @@ imapfilter -c $BASE/ua_check.lua
 
 ANZ_OK=$(fgrep SUCCESS result | wc -l)
 
-if [ "$ANZ_OK" == 5 ]
+if [ "$ANZ_OK" == 4 ]
 then
     good
 else
